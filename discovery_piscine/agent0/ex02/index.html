@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Newsroom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="publication-label">AI-Generated Press</p>
+            <h1 class="publication-name">The Newsroom</h1>
+            <p class="publication-tagline">Powered by prompts. Written by you.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="article-card">
+
+            <div class="article-meta">
+                <span class="article-section">Breaking News</span>
+                <span class="article-date" id="article-date"></span>
+            </div>
+
+            <div class="article-body">
+                        <p>**Title:**</p>
+        <p>Amman Unveils the Middle East’s First AI‑Driven Public Library, Turning the City Center into a Smart Learning Hub</p>
+        <br>
+        <p>**Introduction:**</p>
+        <p>The new downtown library integrates an AI assistant that scans the catalogue in real time, offers personalized book recommendations, and fields on‑the‑spot educational queries from patrons of all ages. Designed to broaden access to knowledge for students and young professionals, the system aims to streamline research, foster lifelong reading habits, and support curriculum‑aligned learning. Officials and visitors alike view the project as a benchmark for how public institutions in Jordan can leverage emerging technology to boost community literacy and digital inclusion.</p>
+            </div>
+
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <p>Agentic 0x0 &mdash; Hello, World! &mdash; Discovery Piscine AI</p>
+    </footer>
+
+    <script>
+        const dateEl = document.getElementById("article-date");
+        if (dateEl) {
+            const now = new Date();
+            dateEl.textContent = now.toLocaleDateString("en-GB", {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+        }
+    </script>
+
+</body>
+</html>

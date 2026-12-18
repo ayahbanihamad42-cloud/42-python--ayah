@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Newsroom — Front Page</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .editions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .edition-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .editions-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="publication-label">AI-Generated Press</p>
+            <h1 class="publication-name">The Newsroom</h1>
+            <p class="publication-tagline">Powered by prompts. Written by you.</p>
+        </div>
+    </header>
+
+    <div class="editions-grid">
+
+        <article class="article-card">
+            <div class="article-meta">
+                <span class="article-section">Breaking News</span>
+                <span class="article-date" id="article-date-serious"></span>
+            </div>
+            <p class="edition-label">Serious Edition</p>
+            <div class="article-body">
+                            <p>**Amman Opens First AI‑Powered Public Library, Aiming to Boost Youth Learning**</p>
+            <br>
+            <p>Amman’s cultural scene took a tech‑forward turn in December 2026 with the inauguration of the city’s first artificial‑intelligence‑driven public library, situated in the downtown district. The initiative, presented as a step toward more inclusive education, equips visitors with a digital assistant that can locate titles, suggest reading material and answer a range of academic queries.</p>
+            <br>
+            <p>The AI assistant, accessible through interactive kiosks and a mobile app, operates on natural‑language processing to interpret user requests. Patrons can ask for books by genre, author or subject, and receive instant recommendations tailored to their interests or study needs. The system also provides concise explanations of concepts, turning the library into a hybrid information hub and tutoring space.</p>
+            <br>
+            <p>Educational officials highlighted the project’s goal of narrowing gaps for students and young people who may lack easy access to traditional research resources. By embedding AI support directly within the library’s collection, the venue seeks to complement classroom instruction and encourage self‑directed learning, especially for those who rely on public facilities for study material.</p>
+            <br>
+            <p>During the opening week, visitors reported a mix of curiosity and enthusiasm as they navigated the new technology. Many described the AI’s responsiveness as “surprisingly intuitive,” while others noted that the recommendation feature introduced them to authors they had not previously encountered. The experience, organizers said, helped gauge user interaction patterns and refine the assistant’s language models for future updates.</p>
+            <br>
+            <p>*“The AI feels like a knowledgeable companion that’s always ready to help,”* said an illustrative fictional quote from a university student who explored the library during its launch week.</p>
+            </div>
+        </article>
+
+        <article class="article-card">
+            <div class="article-meta">
+                <span class="article-section">Satirical Section</span>
+                <span class="article-date" id="article-date-satirical"></span>
+            </div>
+            <p class="edition-label">Satirical Edition</p>
+            <div class="article-body">
+                            <p>**AI‑Powered Library Opens in Amman, Promises to Make Books Slightly Less Lonely**</p>
+            <br>
+            <p>In December 2026, Amman announced the launch of its first AI‑powered public library in the city centre. The project is presented as a modest effort to make learning more accessible to students and young people, with the added benefit of an artificial intelligence assistant that apparently enjoys answering questions about literature.</p>
+            <br>
+            <p>The new facility is equipped with an AI assistant tasked with helping visitors locate books, offering reading recommendations, and fielding educational queries. Its role is deliberately limited to digital guidance, leaving the traditional quiet judgment of human librarians to the archives.</p>
+            <br>
+            <p>During the opening week, visitors explored the technology and shared their experiences, noting the novelty of interacting with a machine that can suggest titles without the usual human sigh. The feedback, while largely observational, underscored the library’s ambition to blend public service with algorithmic efficiency.</p>
+            <br>
+            <p>The initiative’s stated aim remains the same: to broaden access to learning for students and young people, now with the reassurance that a computer program will politely point them toward the next bestseller.</p>
+            <br>
+            <p>*Illustrative fictional quote*: “I came looking for a novel and left with a polite algorithm reminding me I should read more,” said a visitor, reflecting the understated enthusiasm of the opening week.</p>
+            </div>
+        </article>
+
+    </div>
+
+    <footer class="site-footer">
+        <p>Agentic 0x0 &mdash; Hello, World! &mdash; Discovery Piscine AI</p>
+    </footer>
+
+    <script>
+        const opts = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+        const dateStr = new Date().toLocaleDateString("en-GB", opts);
+        document.getElementById("article-date-serious").textContent   = dateStr;
+        document.getElementById("article-date-satirical").textContent = dateStr;
+    </script>
+
+</body>
+</html>
