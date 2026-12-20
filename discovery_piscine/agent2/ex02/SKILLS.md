@@ -2,7 +2,7 @@ SKILLS.md — Communications
 
 Persona Combination
 
-Test A (HR only) produced a concise and structured posting focused on job requirements. Test B (journalist only) was more engaging but introduced unsupported details. Test C combined both approaches, showing that the HR structure should guide the content while the journalist's style improves readability.
+The HR-only prompt produced a concise, structured job posting that focused on the essential job information. The journalist-only prompt made the writing more engaging but introduced unsupported details, creating a conflict with factual accuracy. Test C combined the HR structure with the journalist's style, showing why clear priorities are needed when the two approaches conflict.
 
 Instruction Hierarchy
 
