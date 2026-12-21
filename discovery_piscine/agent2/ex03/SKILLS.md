@@ -15,8 +15,7 @@
     The 3 test results go in README.md — not here.
 -->
 
-The HR-only prompt produced a concise and structured job posting, while the journalist-only prompt created a more engaging article but introduced unsupported details.
-The AI prioritized the HR structure and factual accuracy while using the journalist's style to improve readability and engagement.
+The HR-only prompt produced a concise and structured job posting that preserved the information in the brief. The journalist-only prompt created a more engaging posting but introduced unsupported responsibilities, qualifications, and benefits. Test C combined the HR structure with the journalist's style, producing a more natural and professional posting without the unsupported details found in Test B.
 
 ---
 
