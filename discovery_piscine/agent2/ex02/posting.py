@@ -22,7 +22,7 @@ Usage:
 import os
 import re
 import sys
-
+import html
 import json
 import urllib.request
 import urllib.error
@@ -265,30 +265,92 @@ def load_jobs(filepath: str = JOBS_FILE) -> list:
 # Generate index.html
 # ============================================================
 
+def format_inline(text: str) -> str:
+    """Escape HTML and convert basic inline Markdown."""
+    text = html.escape(text, quote=True)
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
+    return text
+
+
+def markdown_to_html(content: str) -> str:
+    """Convert basic Markdown headings, paragraphs and lists."""
+    output = []
+    paragraph = []
+    list_type = None
+
+    def flush_paragraph():
+        if paragraph:
+            output.append("<p>" + " ".join(paragraph) + "</p>")
+            paragraph.clear()
+
+    def close_list():
+        nonlocal list_type
+        if list_type:
+            output.append(f"</{list_type}>")
+            list_type = None
+
+    for raw_line in content.splitlines():
+        line = raw_line.strip()
+
+        if not line:
+            flush_paragraph()
+            close_list()
+            continue
+
+        heading = re.match(r"^(#{1,6})\s+(.+)$", line)
+        if heading:
+            flush_paragraph()
+            close_list()
+            level = len(heading.group(1))
+            output.append(
+                f"<h{level}>{format_inline(heading.group(2))}</h{level}>"
+            )
+            continue
+
+        bullet = re.match(r"^[-*+]\s+(.+)$", line)
+        numbered = re.match(r"^\d+[.)]\s+(.+)$", line)
+
+        if bullet or numbered:
+            flush_paragraph()
+            required_type = "ul" if bullet else "ol"
+
+            if list_type != required_type:
+                close_list()
+                output.append(f"<{required_type}>")
+                list_type = required_type
+
+            item = bullet.group(1) if bullet else numbered.group(1)
+            output.append(f"<li>{format_inline(item)}</li>")
+            continue
+
+        close_list()
+        paragraph.append(format_inline(line))
+
+    flush_paragraph()
+    close_list()
+    return "\n".join(output)
+
+
 def generate_html(postings: list, html_file: str = HTML_OUTPUT_FILE) -> None:
-    """
-    Regenerate index.html from HTML_TEMPLATE, injecting the job postings.
-    Overwrites any existing file — safe to run multiple times.
-    """
+    """Generate the HTML page with formatted and escaped job postings."""
     html_postings = []
+
     for i, posting_content in enumerate(postings, start=1):
-        lines = posting_content.split("\n")
-        formatted_lines = "\n".join(
-            f"            <p>{line.strip()}</p>" if line.strip() else "            <br>"
-            for line in lines
-        )
+        formatted_content = markdown_to_html(posting_content)
         html_postings.append(
             f'        <div class="posting">\n'
             f'            <div class="posting-number">Position {i}</div>\n'
-            f'{formatted_lines}\n'
+            f'            {formatted_content}\n'
             f'        </div>'
         )
 
     all_postings = "\n\n".join(html_postings)
-    html = HTML_TEMPLATE.replace(HTML_JOBS_PLACEHOLDER, all_postings)
+    page = HTML_TEMPLATE.replace(HTML_JOBS_PLACEHOLDER, all_postings)
 
     with open(html_file, "w", encoding="utf-8") as f:
-        f.write(html)
+        f.write(page)
 
     print(f"  {len(postings)} posting(s) written to '{html_file}'.")
     print(f"  Open '{html_file}' in your browser to see the results.")
