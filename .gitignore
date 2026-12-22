@@ -1,1 +1,7 @@
 discovery_piscine/.env
+__pycache__/
+*.pyc
+.env
+__pycache__/
+*.pyc
+.env

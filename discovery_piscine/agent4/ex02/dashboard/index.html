@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Learning Assistant</title>
+    <style>
+        * { box-sizing: border-box; }
+
+
+body {
+margin: 0;
+padding: 30px 16px;
+background: #f4f6f9;
+color: #202938;
+font-family: Arial, sans-serif;
+line-height: 1.7;
+}
+
+main { max-width: 1000px; margin: auto; }
+
+header {
+padding: 25px;
+margin-bottom: 25px;
+border-radius: 12px;
+background: #182b49;
+color: white;
+}
+
+header h1 { margin: 0 0 8px; }
+
+.subtitle { margin: 0; color: #d7e2f1; }
+
+.result {
+padding: 25px;
+border-radius: 12px;
+background: white;
+box-shadow: 0 3px 12px rgba(0,0,0,.06);
+overflow-wrap: anywhere;
+}
+
+h2, h3, h4 { color: #203b62; margin-top: 25px; }
+
+code {
+padding: 2px 5px;
+border-radius: 4px;
+background: #edf0f4;
+}
+
+pre {
+overflow-x: auto;
+padding: 15px;
+border-radius: 8px;
+background: #202938;
+color: white;
+}
+
+pre code {
+padding: 0;
+background: transparent;
+color: inherit;
+}
+
+blockquote {
+margin: 15px 0;
+padding: 10px 18px;
+border-left: 4px solid #7895bb;
+background: #f4f7fb;
+}
+
+footer {
+margin-top: 20px;
+color: #667085;
+text-align: center;
+font-size: 13px;
+}
+</style>
+
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Technical Learning Assistant</h1>
+            <p class="subtitle">
+                AI-powered technical explanations and guided learning.
+            </p>
+        </header>
+
+
+<section class="result">
+<h2>Learning Results</h2>
+
+<!-- TOOL_02_OUTPUT_START -->
+        <h2>الفرق بين <strong>Python List</strong> (القائمة) و <strong>Tuple</strong> (الثنائي/الزوجي)</h2>
+<hr>
+<h3>1. التعريف (Definition)</h3>
+<p>| المصطلح | تعريفه (Arabic) | تعريفه (English) |<br>|---------|----------------|------------------|<br>| <strong>List</strong> | بنية بيانات قابلة للتغيير (mutable) تُخزّن مجموعة من العناصر مرتبة يمكن تعديلها، إضافة أو حذف عناصر منها. | <em>Mutable ordered collection</em> |<br>| <strong>Tuple</strong> | بنية بيانات غير قابلة للتغيير (immutable) تُخزّن مجموعة من العناصر مرتبة لا يمكن تعديلها بعد إنشائها. | <em>Immutable ordered collection</em> |</p>
+<hr>
+<h3>2. الهدف (Purpose)</h3>
+<p>| الهدف | لماذا نستخدم List؟ | لماذا نستخدم Tuple؟ |<br>|-------|-------------------|----------------------|<br>| <strong>قابلية التعديل</strong> | عندما نحتاج إلى تعديل المحتوى (إضافة، حذف، تعديل عناصر) أثناء تشغيل البرنامج. | عندما نريد ضمان أن البيانات لا تتغير (مثلاً لتخزين إعدادات ثابتة أو مفاتيح). |<br>| <strong>الأداء</strong> | أقل كفاءةً قليلاً في الذاكرة مقارنةً بالـ Tuple، لأن الـ List يحتاج إلى مساحة إضافية لإدارة التغييرات. | أسرع في الوصول والقراءة، وتستهلك ذاكرة أقل لأن حجمها ثابت. |<br>| <strong>الاستخدام في هياكل أخرى</strong> | يمكن أن تُستخدم كمفتاح (key) في القواميس (dict) فقط إذا تم تحويلها إلى Tuple أولاً، لأن القوائم غير قابلة للتجزئة (unhashable). | يمكن استخدامها كمفاتيح في القواميس أو كعناصر في مجموعات (set) لأنها قابلة للتجزئة (hashable). |</p>
+<hr>
+<h3>3. كيف يعمل كل منهما (How It Works)</h3>
+<p>| الجانب | <strong>List</strong> | <strong>Tuple</strong> |<br>|--------|----------|-----------|<br>| <strong>إنشاء</strong> | <code>my_list = [1, 2, 3]</code> أو <code>list([1, 2, 3])</code> | <code>my_tuple = (1, 2, 3)</code> أو <code>tuple([1, 2, 3])</code> |<br>| <strong>تعديل العناصر</strong> | <code>my_list[0] = 10</code>  → مسموح | <code>my_tuple[0] = 10</code> → <strong>خطأ</strong> (<code>TypeError: &#x27;tuple&#x27; object does not support item assignment</code>) |<br>| <strong>إضافة/حذف</strong> | <code>my_list.append(4)</code>, <code>my_list.remove(2)</code>, <code>del my_list[1]</code> | غير متاح؛ لا توجد دوال <code>append</code> أو <code>remove</code> للـ Tuple. |<br>| <strong>الطول</strong> | <code>len(my_list)</code> → عدد العناصر الحالي (يمكن أن يتغير). | <code>len(my_tuple)</code> → عدد العناصر الثابت. |<br>| <strong>النسخ</strong> | عند النسخ العميق (deep copy) قد تُنشأ نسخة جديدة؛ النسخ السطحي (shallow copy) يشارك الذاكرة. | النسخ عادةً يُعيد نفس الـ Tuple لأن لا يمكن تغييره. |<br>| <strong>التجزئة (Hashability)</strong> | غير قابل للتجزئة → لا يمكن استخدامه كمفتاح في <code>dict</code> أو كعنصر في <code>set</code>. | قابل للتجزئة إذا احتوى على عناصر قابلة للتجزئة → يمكن استخدامه كمفتاح أو عنصر. |</p>
+<hr>
+<h3>4. مثال عملي (Practical Example)</h3>
+<h4>مثال 1: استخدام List لتخزين وإدارة قائمة مهام</h4>
+<pre><code>tasks = [&quot;Buy milk&quot;, &quot;Read book&quot;]
+tasks.append(&quot;Write code&quot;)   # إضافة مهمة جديدة
+tasks[0] = &quot;Buy almond milk&quot; # تعديل مهمة موجودة
+print(tasks)  # [&#x27;Buy almond milk&#x27;, &#x27;Read book&#x27;, &#x27;Write code&#x27;]</code></pre>
+<h4>مثال 2: استخدام Tuple لتخزين إحداثيات ثابتة</h4>
+<pre><code>point = (10, 20)   # إحداثيات ثابتة لا تتغير
+# point[0] = 15   # سيؤدي إلى خطأ
+print(point)       # (10, 20)
+
+# يمكن استخدام الـ Tuple كمفتاح في dict
+locations = {point: &quot;Home&quot;}
+print(locations[point])  # Home</code></pre>
+<h4>مثال 3: مقارنة الأداء (ملاحظة: مجرد توضيح، لا تنفيذ فعلي)</h4>
+<ul>
+<li>إذا كان لديك مجموعة ضخمة من القيم التي لا تتغير، استخدام Tuple يقلل استهلاك الذاكرة ويزيد سرعة الوصول.</li>
+<li>إذا كنت تحتاج إلى تعديل القيم بانتظام، List هو الخيار المناسب رغم استهلاك الذاكرة الإضافي.</li>
+</ul>
+<hr>
+<h3>5. الأخطاء الشائعة (Common Mistakes)</h3>
+<p>| الخطأ | لماذا يحدث؟ | كيف نتجنبه؟ |<br>|------|--------------|-------------|<br>| <strong>محاولة تعديل Tuple</strong> | ينسى المبرمج أن الـ Tuple غير قابل للتغيير. | تذكر أن الـ Tuple <strong>immutable</strong>؛ إذا احتجت تعديلًا، استخدم List أو أنشئ Tuple جديدًا. |<br>| <strong>استخدام List كمفتاح في dict</strong> | يعتقد أن أي تسلسل يمكن أن يكون مفتاحًا. | استخدم Tuple بدلاً من List إذا كان المفتاح يجب أن يكون ثابتًا. |<br>| <strong>خلط الأقواس</strong> | كتابة Tuple بدون الفاصلة عندما يحتوي على عنصر واحد (<code>t = (5)</code>) ينتج عنه مجرد عدد وليس Tuple. | يجب كتابة الفاصلة: <code>t = (5,)</code>. |<br>| <strong>الاعتماد على الترتيب في Tuple</strong> | الاعتماد على أن العناصر ستبقى بترتيب معين في عمليات المقارنة أو التخزين. | تذكر أن الـ Tuple يحتفظ بالترتيب، لكن إذا كان الترتيب غير مهم، قد يكون <code>set</code> أو <code>frozenset</code> خيارًا أفضل. |<br>| <strong>استخدام List للبيانات الثابتة في الذاكرة الكبيرة</strong> | يستهلك الذاكرة أكثر من اللازم. | إذا كانت البيانات ثابتة، استبدل List بـ Tuple لتقليل الذاكرة وتحسين الأداء. |<br>| <strong>الخلط بين <code>list()</code> و <code>tuple()</code> عند التحويل</strong> | تحويل غير مقصود يؤدي إلى بنية غير مرغوبة. | استخدم الدالة المناسبة بناءً على ما تريد: <code>list(my_tuple)</code> أو <code>tuple(my_list)</code>. |</p>
+<hr>
+<h2>خلاصة سريعة</h2>
+<p>| الخاصية | List | Tuple |<br>|--------|------|-------|<br>| قابلية التعديل | ✅ نعم | ❌ لا |<br>| قابلية التجزئة (Hashable) | ❌ لا | ✅ نعم (إذا احتوى على عناصر قابلة للتجزئة) |<br>| الاستخدام المثالي | قوائم متغيرة، تخزين مؤقت، عمليات إضافة/حذف | بيانات ثابتة، مفاتيح القواميس، تحسين الأداء والذاكرة |<br>| الأداء | أبطأ قليلاً في القراءة | أسرع في القراءة وأقل استهلاكًا للذاكرة |</p>
+<p>بهذا الشكل يمكنك اختيار البنية المناسبة بناءً على <strong>الاحتياجات</strong> (تعديل أم ثابت) و<strong>الأداء</strong> (الذاكرة والسرعة) في برنامجك.</p>
+        <!-- TOOL_02_OUTPUT_END -->
+</section>
+
+<footer>Agentic 4x0 - Exercise 02</footer>
+</main>
+
+</body>
+</html>
