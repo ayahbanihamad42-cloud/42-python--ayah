@@ -13,9 +13,8 @@ def print_puzzle(state):
 
 
 def is_solvable(state):
-    """Check if the 8-puzzle can be solved."""
+    """Check if the puzzle is solvable using inversion parity."""
     numbers = [n for n in state if n != 0]
-
     inversions = 0
 
     for i in range(len(numbers)):
@@ -27,20 +26,20 @@ def is_solvable(state):
 
 
 def get_neighbors(state):
-    """Generate all valid states after moving the empty tile."""
+    """Generate all valid neighboring states."""
     zero_index = state.index(0)
     row, col = divmod(zero_index, 3)
 
     possible_moves = []
+
+    if col > 0:
+        possible_moves.append(zero_index - 1)
 
     if row > 0:
         possible_moves.append(zero_index - 3)
 
     if row < 2:
         possible_moves.append(zero_index + 3)
-
-    if col > 0:
-        possible_moves.append(zero_index - 1)
 
     if col < 2:
         possible_moves.append(zero_index + 1)
@@ -60,6 +59,27 @@ def get_neighbors(state):
     return neighbors
 
 
+def manhattan_distance(state):
+    """Calculate the Manhattan distance from the goal state."""
+    distance = 0
+
+    for index, number in enumerate(state):
+        if number == 0:
+            continue
+
+        goal_index = number - 1
+
+        current_row, current_col = divmod(index, 3)
+        goal_row, goal_col = divmod(goal_index, 3)
+
+        distance += (
+            abs(current_row - goal_row)
+            + abs(current_col - goal_col)
+        )
+
+    return distance
+
+
 def generate_puzzle():
     """Generate a random solvable puzzle using legal moves."""
     state = list(GOAL_STATE)
@@ -69,6 +89,55 @@ def generate_puzzle():
         state = list(random.choice(neighbors))
 
     return tuple(state)
+
+
+def build_path(state, parents):
+    """Reconstruct a path using the parent dictionary."""
+    path = []
+
+    while state is not None:
+        path.append(state)
+        state = parents[state]
+
+    return path[::-1]
+
+
+def find_first_solution(initial_state):
+    """Find a first solution using DFS guided by Manhattan distance."""
+    initial_distance = manhattan_distance(initial_state)
+
+    max_cost = initial_distance + 8
+
+    stack = [initial_state]
+    depths = {initial_state: 0}
+    parents = {initial_state: None}
+
+    while stack:
+        current_state = stack.pop()
+        current_depth = depths[current_state]
+
+        if current_state == GOAL_STATE:
+            return build_path(current_state, parents)
+
+        for neighbor in get_neighbors(current_state):
+            new_depth = current_depth + 1
+
+            estimated_cost = (
+                new_depth + manhattan_distance(neighbor)
+            )
+
+            if estimated_cost > max_cost:
+                continue
+
+            if (
+                neighbor not in depths
+                or new_depth < depths[neighbor]
+            ):
+                depths[neighbor] = new_depth
+                parents[neighbor] = current_state
+                stack.append(neighbor)
+
+    return None
 
 
 def find_shortest_paths(initial_state):
@@ -106,7 +175,6 @@ def find_shortest_paths(initial_state):
         return []
 
     def build_paths(state):
-        """Reconstruct all shortest paths from the parent states."""
         if state == initial_state:
             return [[initial_state]]
 
@@ -122,7 +190,7 @@ def find_shortest_paths(initial_state):
 
 
 def parse_initial_state(arguments):
-    """Read an optional initial state from command-line arguments."""
+    """Read an initial state or generate a random puzzle."""
     if len(arguments) == 1:
         return generate_puzzle()
 
@@ -152,11 +220,20 @@ def main():
         print("Initial state of the puzzle:")
         print_puzzle(initial_state)
 
-        print("\nExploring possible paths...")
+        print("\nSolving the puzzle...")
 
         if not is_solvable(initial_state):
             print("\nPuzzle is unsolvable!")
             return
+
+        first_path = find_first_solution(initial_state)
+
+        if first_path is None:
+            print("\nPuzzle is unsolvable!")
+            return
+
+        first_moves = len(first_path) - 1
+        print(f"Solving in {first_moves} moves")
 
         shortest_paths = find_shortest_paths(initial_state)
 
@@ -164,14 +241,13 @@ def main():
             print("\nPuzzle is unsolvable!")
             return
 
-        for path in shortest_paths:
-            moves = len(path) - 1
-            print(f"Solving in {moves} moves.")
-
         shortest_path = shortest_paths[0]
         shortest_moves = len(shortest_path) - 1
 
-        print(f"\nShortest path found: {shortest_moves} moves.")
+        if shortest_moves != first_moves:
+            print(f"Solving in {shortest_moves} moves")
+
+        print(f"Shortest path found: {shortest_moves} moves")
 
         for step, state in enumerate(shortest_path[1:], start=1):
             print(f"\nStep {step}:")
