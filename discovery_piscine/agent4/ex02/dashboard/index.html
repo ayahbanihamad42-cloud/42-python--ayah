@@ -91,43 +91,72 @@ font-size: 13px;
 <h2>Learning Results</h2>
 
 <!-- TOOL_02_OUTPUT_START -->
-        <h2>الفرق بين <strong>Python List</strong> (القائمة) و <strong>Tuple</strong> (الثنائي/الزوجي)</h2>
+        <h2>1. ما يفعله البرنامج (What the program does)</h2>
+<p><strong>المصدر (Source Information):</strong><br>البرنامج يُعرّف دالة <code>calculate_average</code> التي تحسب المتوسط الحسابي (average) لقائمة من الأعداد، ثم يستخدمها لحساب متوسط الدرجات الموجودة في المتغيّر <code>grades</code> ويطبع النتيجة.</p>
 <hr>
-<h3>1. التعريف (Definition)</h3>
-<p>| المصطلح | تعريفه (Arabic) | تعريفه (English) |<br>|---------|----------------|------------------|<br>| <strong>List</strong> | بنية بيانات قابلة للتغيير (mutable) تُخزّن مجموعة من العناصر مرتبة يمكن تعديلها، إضافة أو حذف عناصر منها. | <em>Mutable ordered collection</em> |<br>| <strong>Tuple</strong> | بنية بيانات غير قابلة للتغيير (immutable) تُخزّن مجموعة من العناصر مرتبة لا يمكن تعديلها بعد إنشائها. | <em>Immutable ordered collection</em> |</p>
+<h2>2. شرح كل جزء خطوةً بخطوة (Step‑by‑step explanation)</h2>
+<p>| السطر | الشرح (Arabic) | المصطلحات التقنية (English) |<br>|------|----------------|------------------------------|<br>| <code>def calculate_average(numbers):</code> | تعريف <strong>دالة</strong> (function) باسم <code>calculate_average</code> تستقبل معطى واحد <code>numbers</code> وهو <strong>قائمة</strong> (list) من الأعداد. | <code>def</code>, <code>function</code>, <code>list</code> |<br>| <code>    total = 0</code> | تهيئة متغيّر محلي <code>total</code> بقيمة صفر لتجميع مجموع العناصر. | <code>variable</code>, <code>initialization</code> |<br>| <code>    for number in numbers:</code> | حلقة <strong>تكرار</strong> (loop) من نوع <code>for</code> تمر على كل عنصر في القائمة <code>numbers</code>. | <code>for loop</code> |<br>| <code>        total += number</code> | في كل دورة من الحلقة يتم إضافة قيمة <code>number</code> إلى المتغيّر <code>total</code> (اختصار لـ <code>total = total + number</code>). | <code>augmented assignment</code> |<br>| <code>    return total / len(numbers)</code> | إرجاع (<strong>return</strong>) ناتج القسمة بين <code>total</code> و<code>len(numbers)</code> (عدد العناصر). القسمة تُعطي المتوسط. | <code>return</code>, <code>division</code>, <code>len()</code> |<br>| <code>grades = [80, 90, 70]</code> | تعريف قائمة <code>grades</code> تحتوي على ثلاث درجات. | <code>list literal</code> |<br>| <code>result = calculate_average(grades)</code> | استدعاء الدالة <code>calculate_average</code> وتمرير القائمة <code>grades</code>، وتخزين النتيجة في المتغيّر <code>result</code>. | <code>function call</code> |<br>| <code>print(&quot;Average:&quot;, result)</code> | طباعة النص <code>&quot;Average:&quot;</code> متبوعًا بقيمة المتغيّر <code>result</code>. | <code>print</code> |</p>
 <hr>
-<h3>2. الهدف (Purpose)</h3>
-<p>| الهدف | لماذا نستخدم List؟ | لماذا نستخدم Tuple؟ |<br>|-------|-------------------|----------------------|<br>| <strong>قابلية التعديل</strong> | عندما نحتاج إلى تعديل المحتوى (إضافة، حذف، تعديل عناصر) أثناء تشغيل البرنامج. | عندما نريد ضمان أن البيانات لا تتغير (مثلاً لتخزين إعدادات ثابتة أو مفاتيح). |<br>| <strong>الأداء</strong> | أقل كفاءةً قليلاً في الذاكرة مقارنةً بالـ Tuple، لأن الـ List يحتاج إلى مساحة إضافية لإدارة التغييرات. | أسرع في الوصول والقراءة، وتستهلك ذاكرة أقل لأن حجمها ثابت. |<br>| <strong>الاستخدام في هياكل أخرى</strong> | يمكن أن تُستخدم كمفتاح (key) في القواميس (dict) فقط إذا تم تحويلها إلى Tuple أولاً، لأن القوائم غير قابلة للتجزئة (unhashable). | يمكن استخدامها كمفاتيح في القواميس أو كعناصر في مجموعات (set) لأنها قابلة للتجزئة (hashable). |</p>
+<h2>3. الأخطاء المحتملة أو الحالات الحدية (Potential bugs / edge cases)</h2>
+<p>| الحالة | الوصف | لماذا قد تكون مشكلة |<br>|--------|-------|----------------------|<br>| <strong>قائمة فارغة</strong> (<code>numbers = []</code>) | <code>len(numbers)</code> يساوي صفر، وبالتالي <code>total / len(numbers)</code> يسبب <strong>قسمة على صفر</strong> (<code>ZeroDivisionError</code>). | البرنامج سيتعطل إذا تم تمرير قائمة لا تحتوي على عناصر. |<br>| <strong>قائمة تحتوي على قيم غير عددية</strong> (مثلاً سلاسل نصية) | عملية الجمع <code>total += number</code> ستفشل إذا كان <code>number</code> ليس من نوع <code>int</code> أو <code>float</code>. | يرفع استثناء <code>TypeError</code>. |<br>| <strong>قائمة تحتوي على أعداد عائمة (float) أو أعداد صحيحة (int) مختلطة</strong> | لا توجد مشكلة من الناحية التقنية، لكن قد يرغب المستخدم في التحكم في عدد الأرقام بعد الفاصلة العشرية. | قد تحتاج إلى تنسيق النتيجة. |<br>| <strong>عدم توثيق الدالة</strong> | لا توجد <strong>سلسلة توثيق</strong> (docstring) توضح ما تفعله الدالة ومعايير الإدخال/الإخراج. | صعوبة الصيانة وفهم الكود من قبل مطورين آخرين. |<br>| <strong>عدم التحقق من صحة الإدخال</strong> | لا يتم التحقق من أن <code>numbers</code> هي قائمة غير فارغة. | قد يؤدي إلى أخطاء غير متوقعة. |</p>
 <hr>
-<h3>3. كيف يعمل كل منهما (How It Works)</h3>
-<p>| الجانب | <strong>List</strong> | <strong>Tuple</strong> |<br>|--------|----------|-----------|<br>| <strong>إنشاء</strong> | <code>my_list = [1, 2, 3]</code> أو <code>list([1, 2, 3])</code> | <code>my_tuple = (1, 2, 3)</code> أو <code>tuple([1, 2, 3])</code> |<br>| <strong>تعديل العناصر</strong> | <code>my_list[0] = 10</code>  → مسموح | <code>my_tuple[0] = 10</code> → <strong>خطأ</strong> (<code>TypeError: &#x27;tuple&#x27; object does not support item assignment</code>) |<br>| <strong>إضافة/حذف</strong> | <code>my_list.append(4)</code>, <code>my_list.remove(2)</code>, <code>del my_list[1]</code> | غير متاح؛ لا توجد دوال <code>append</code> أو <code>remove</code> للـ Tuple. |<br>| <strong>الطول</strong> | <code>len(my_list)</code> → عدد العناصر الحالي (يمكن أن يتغير). | <code>len(my_tuple)</code> → عدد العناصر الثابت. |<br>| <strong>النسخ</strong> | عند النسخ العميق (deep copy) قد تُنشأ نسخة جديدة؛ النسخ السطحي (shallow copy) يشارك الذاكرة. | النسخ عادةً يُعيد نفس الـ Tuple لأن لا يمكن تغييره. |<br>| <strong>التجزئة (Hashability)</strong> | غير قابل للتجزئة → لا يمكن استخدامه كمفتاح في <code>dict</code> أو كعنصر في <code>set</code>. | قابل للتجزئة إذا احتوى على عناصر قابلة للتجزئة → يمكن استخدامه كمفتاح أو عنصر. |</p>
+<h2>4. اقتراحات التحسين (Suggested improvements)</h2>
+<ol>
+<li><strong>التحقق من القائمة الفارغة</strong> وإرجاع قيمة مناسبة (مثلاً <code>0</code> أو رفع استثناء مخصص).</li>
+<li><strong>إضافة توثيق</strong> (<code>docstring</code>) يوضح هدف الدالة، نوع المعطى، والقيمة المرجعة.</li>
+<li><strong>استخدام تعبيرات مختصرة</strong> (<code>sum(numbers)</code>) بدلاً من حلقة يدوية لتجميع القيم؛ هذا يجعل الكود أكثر وضوحًا وأقل عرضة للأخطاء.</li>
+<li><strong>تحديد نوع المعطى</strong> باستخدام <strong>تلميحات النوع</strong> (<code>type hints</code>) لتسهيل الفحص الساكن.</li>
+<li><strong>تنسيق النتيجة</strong> عند الطباعة (مثلاً عرض عدد محدد من الأرقام بعد الفاصلة).</li>
+<li><strong>التعامل مع القيم غير العددية</strong> بإلقاء استثناء واضح (<code>ValueError</code>).</li>
+</ol>
 <hr>
-<h3>4. مثال عملي (Practical Example)</h3>
-<h4>مثال 1: استخدام List لتخزين وإدارة قائمة مهام</h4>
-<pre><code>tasks = [&quot;Buy milk&quot;, &quot;Read book&quot;]
-tasks.append(&quot;Write code&quot;)   # إضافة مهمة جديدة
-tasks[0] = &quot;Buy almond milk&quot; # تعديل مهمة موجودة
-print(tasks)  # [&#x27;Buy almond milk&#x27;, &#x27;Read book&#x27;, &#x27;Write code&#x27;]</code></pre>
-<h4>مثال 2: استخدام Tuple لتخزين إحداثيات ثابتة</h4>
-<pre><code>point = (10, 20)   # إحداثيات ثابتة لا تتغير
-# point[0] = 15   # سيؤدي إلى خطأ
-print(point)       # (10, 20)
+<h2>5. النسخة المحسّنة من الكود (Improved code)</h2>
+<pre><code>from typing import Iterable, List, Union
 
-# يمكن استخدام الـ Tuple كمفتاح في dict
-locations = {point: &quot;Home&quot;}
-print(locations[point])  # Home</code></pre>
-<h4>مثال 3: مقارنة الأداء (ملاحظة: مجرد توضيح، لا تنفيذ فعلي)</h4>
-<ul>
-<li>إذا كان لديك مجموعة ضخمة من القيم التي لا تتغير، استخدام Tuple يقلل استهلاك الذاكرة ويزيد سرعة الوصول.</li>
-<li>إذا كنت تحتاج إلى تعديل القيم بانتظام، List هو الخيار المناسب رغم استهلاك الذاكرة الإضافي.</li>
-</ul>
+def calculate_average(numbers: Iterable[Union[int, float]]) -&gt; float:
+    &quot;&quot;&quot;
+    حساب المتوسط الحسابي (average) لقائمة من الأعداد.
+
+    Parameters
+    ----------
+    numbers : iterable of int or float
+        مجموعة الأعداد التي يُراد حساب متوسطها.
+
+    Returns
+    -------
+    float
+        المتوسط الحسابي للقيم. إذا كانت القائمة فارغة تُرجع 0.0.
+
+    Raises
+    ------
+    TypeError
+        إذا كان أحد العناصر ليس عددًا (int أو float).
+    &quot;&quot;&quot;
+    # تحويل إلى قائمة لتتمكن من حساب الطول بسهولة
+    nums: List[float] = list(numbers)
+
+    if not nums:                     # حالة القائمة الفارغة
+        return 0.0
+
+    # التحقق من أن جميع العناصر عددية
+    for n in nums:
+        if not isinstance(n, (int, float)):
+            raise TypeError(f&quot;All elements must be int or float, got {type(n)}&quot;)
+
+    # استخدام الدالة المدمجة sum لجمع القيم
+    total = sum(nums)
+    return total / len(nums)
+
+
+if __name__ == &quot;__main__&quot;:
+    grades = [80, 90, 70]
+    result = calculate_average(grades)
+    # طباعة النتيجة مع عرض رقمين بعد الفاصلة العشرية
+    print(f&quot;Average: {result:.2f}&quot;)</code></pre>
 <hr>
-<h3>5. الأخطاء الشائعة (Common Mistakes)</h3>
-<p>| الخطأ | لماذا يحدث؟ | كيف نتجنبه؟ |<br>|------|--------------|-------------|<br>| <strong>محاولة تعديل Tuple</strong> | ينسى المبرمج أن الـ Tuple غير قابل للتغيير. | تذكر أن الـ Tuple <strong>immutable</strong>؛ إذا احتجت تعديلًا، استخدم List أو أنشئ Tuple جديدًا. |<br>| <strong>استخدام List كمفتاح في dict</strong> | يعتقد أن أي تسلسل يمكن أن يكون مفتاحًا. | استخدم Tuple بدلاً من List إذا كان المفتاح يجب أن يكون ثابتًا. |<br>| <strong>خلط الأقواس</strong> | كتابة Tuple بدون الفاصلة عندما يحتوي على عنصر واحد (<code>t = (5)</code>) ينتج عنه مجرد عدد وليس Tuple. | يجب كتابة الفاصلة: <code>t = (5,)</code>. |<br>| <strong>الاعتماد على الترتيب في Tuple</strong> | الاعتماد على أن العناصر ستبقى بترتيب معين في عمليات المقارنة أو التخزين. | تذكر أن الـ Tuple يحتفظ بالترتيب، لكن إذا كان الترتيب غير مهم، قد يكون <code>set</code> أو <code>frozenset</code> خيارًا أفضل. |<br>| <strong>استخدام List للبيانات الثابتة في الذاكرة الكبيرة</strong> | يستهلك الذاكرة أكثر من اللازم. | إذا كانت البيانات ثابتة، استبدل List بـ Tuple لتقليل الذاكرة وتحسين الأداء. |<br>| <strong>الخلط بين <code>list()</code> و <code>tuple()</code> عند التحويل</strong> | تحويل غير مقصود يؤدي إلى بنية غير مرغوبة. | استخدم الدالة المناسبة بناءً على ما تريد: <code>list(my_tuple)</code> أو <code>tuple(my_list)</code>. |</p>
-<hr>
-<h2>خلاصة سريعة</h2>
-<p>| الخاصية | List | Tuple |<br>|--------|------|-------|<br>| قابلية التعديل | ✅ نعم | ❌ لا |<br>| قابلية التجزئة (Hashable) | ❌ لا | ✅ نعم (إذا احتوى على عناصر قابلة للتجزئة) |<br>| الاستخدام المثالي | قوائم متغيرة، تخزين مؤقت، عمليات إضافة/حذف | بيانات ثابتة، مفاتيح القواميس، تحسين الأداء والذاكرة |<br>| الأداء | أبطأ قليلاً في القراءة | أسرع في القراءة وأقل استهلاكًا للذاكرة |</p>
-<p>بهذا الشكل يمكنك اختيار البنية المناسبة بناءً على <strong>الاحتياجات</strong> (تعديل أم ثابت) و<strong>الأداء</strong> (الذاكرة والسرعة) في برنامجك.</p>
+<h2>6. شرح التحسينات (Explanation of the improvements)</h2>
+<p>| التحسين | السبب |<br>|--------|-------|<br>| <strong>التحقق من القائمة الفارغة</strong> (<code>if not nums: return 0.0</code>) | يمنع حدوث <code>ZeroDivisionError</code> ويعطي سلوكًا معرفًا عندما لا توجد بيانات. |<br>| <strong>استخدام <code>sum()</code></strong> بدلاً من حلقة يدوية | يقلل عدد الأسطر، يحسن القابلية للقراءة، ويستفيد من تنفيذ مدمج أسرع. |<br>| <strong>إضافة <code>docstring</code></strong> | يوفّر توثيقًا فوريًا للمستقبلين على الكود، يوضح المدخلات، المخرجات، والاستثناءات المحتملة. |<br>| <strong>تلميحات النوع</strong> (<code>type hints</code>) | تساعد أدوات الفحص الساكن (مثل <code>mypy</code>) وتوضح نية المطور للمعطيات المتوقعة. |<br>| <strong>التحقق من نوع العناصر</strong> (<code>isinstance</code>) | يضمن أن جميع القيم عددية، ويعطي رسالة خطأ واضحة إذا لم يكن الأمر كذلك. |<br>| <strong>إرجاع <code>0.0</code> للقائمة الفارغة</strong> | بدلاً من رفع استثناء، يُعطي قيمة عددية يمكن التعامل معها بسهولة في معظم السيناريوهات. |<br>| <strong>تنسيق الطباعة</strong> (<code>f&quot;{result:.2f}&quot;</code>) | يعرض المتوسط برقمين بعد الفاصلة، ما يجعل المخرجات أكثر احترافية. |<br>| <strong>استخدام <code>if __name__ == &quot;__main__&quot;:</code></strong> | يضمن أن جزء الاختبار لا يُنفّذ عند استيراد الملف كـ module في برنامج آخر. |</p>
+<p>بهذه التعديلات يصبح البرنامج أكثر <strong>أمانًا</strong> (safe)، <strong>قابلية الصيانة</strong> (maintainable)، و<strong>قابلية القراءة</strong> (readable) مع الحفاظ على نفس الوظيفة الأساسية.</p>
         <!-- TOOL_02_OUTPUT_END -->
 </section>
 
